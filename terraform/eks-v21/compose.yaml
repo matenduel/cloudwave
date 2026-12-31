@@ -1,0 +1,21 @@
+services:
+  tf:
+    image: hashicorp/terraform:1.17.2
+    working_dir: /workspace
+    network_mode: bridge
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+      - type: bind
+        source: "${HOME:-${USERPROFILE}}/.aws"
+        target: /root/.aws
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      TF_CLI_ARGS_init: -lockfile=readonly
+      TF_CLI_ARGS_plan: -var-file=student.tfvars
+      TF_CLI_ARGS_apply: -var-file=student.tfvars
+      TF_CLI_ARGS_destroy: -var-file=student.tfvars
+      AWS_PROFILE: "${AWS_PROFILE:-default}"
