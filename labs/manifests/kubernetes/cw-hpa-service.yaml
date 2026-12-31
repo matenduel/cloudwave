@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cw-hpa
+spec:
+  selector:
+    app: cw-hpa
+  ports:
+    - port: 80
+      targetPort: 80

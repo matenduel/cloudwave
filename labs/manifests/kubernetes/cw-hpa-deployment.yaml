@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cw-hpa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cw-hpa
+  template:
+    metadata:
+      labels:
+        app: cw-hpa
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: registry.k8s.io/hpa-example
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 200m
+            limits:
+              cpu: 500m
