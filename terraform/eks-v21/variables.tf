@@ -35,7 +35,7 @@ variable "node_instance_type" {
   description = "노드 인스턴스 타입"
   type        = string
   # Kafka 등 여러 워크로드를 함께 배치하는 수업의 기본값입니다.
-  default = "m5.large"
+  default = "m6i.large"
 }
 
 variable "node_count" {
@@ -56,7 +56,7 @@ variable "owner" {
 
   validation {
     condition     = can(regex("^[\\p{L}\\p{Z}\\p{N}_.:/=+@-]{1,256}$", var.owner)) && try(trimspace(var.owner) != "", false)
-    error_message = "owner에는 조 이름이나 ID를 1~256자로 적습니다. 한글 등 문자, 숫자, 공백, _ . : / = + - @ 를 쓸 수 있으며 공백만 입력할 수는 없습니다."
+    error_message = "owner에는 실습 소유자 이름이나 ID를 1~256자로 적습니다. 한글 등 문자, 숫자, 공백, _ . : / = + - @ 를 쓸 수 있으며 공백만 입력할 수는 없습니다."
   }
 }
 

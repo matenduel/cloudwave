@@ -16,5 +16,6 @@ spec:
       - app
   endpoints:
     - port: http-metrics
+      honorLabels: true
       path: /metrics
       interval: 10s

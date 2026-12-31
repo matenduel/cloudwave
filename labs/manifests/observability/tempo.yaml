@@ -18,11 +18,15 @@ data:
     storage:
       trace:
         backend: local
+        wal:
+          path: /tmp/tempo/wal
         local:
           path: /tmp/tempo/blocks
-    compactor:
-      compaction:
-        block_retention: 1h
+    backend_scheduler:
+      provider:
+        compaction:
+          compaction:
+            block_retention: 1h
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -41,7 +45,7 @@ spec:
     spec:
       containers:
         - name: tempo
-          image: grafana/tempo:2.10.7
+          image: grafana/tempo:3.1.1
           args:
             - -config.file=/etc/tempo/tempo.yaml
           ports:
@@ -51,6 +55,11 @@ spec:
               containerPort: 4317
             - name: otlp-http
               containerPort: 4318
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
           volumeMounts:
             - name: config
               mountPath: /etc/tempo

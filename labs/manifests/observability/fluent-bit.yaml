@@ -92,6 +92,7 @@ spec:
           volumeMounts:
             - name: varlog
               mountPath: /var/log
+              readOnly: true
             - name: config
               mountPath: /fluent-bit/etc
           resources:
